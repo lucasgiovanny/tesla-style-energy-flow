@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.42 - 2026-12-19
 
 - Merged upstream v0.3.32 (stexecute/tesla-style-energy-flow) into the fork, keeping every fork feature:
   - The EV line stays yellow when the car charges from solar alone; green now requires the battery to contribute. Solar with a small grid contribution and no battery stays yellow instead of turning green (#45)
