@@ -2,27 +2,6 @@
 
 Custom Home Assistant Lovelace card for energy flows on a house scene, with dynamic weather/day-night backgrounds and EV-aware layout switching.
 
-> **Fork notice** — This is a community fork of
-> [stexecute/tesla-style-energy-flow](https://github.com/stexecute/tesla-style-energy-flow)
-> (MIT). The following were contributed by this fork and already merged into upstream:
-> visual scene-position editor, editor debouncing, Tesla-style label hierarchy,
-> scene tone gradients per time-of-day, extended `background_map` keys.
->
-> This fork currently adds the following on top of upstream (PR #22 open):
->
-> - **fix:** Grid → Battery flow animation now always shown when the
->   grid charges the battery (with or without simultaneous solar) *(not fully tested — feedback welcome)*
-> - **feat:** Separate battery charge / discharge power entities —
->   `battery_charge_power` and `battery_discharge_power`
-> - **feat:** Separate grid import / export power entities —
->   `grid_import_power` and `grid_export_power` (SMA SHM 2.0, Victron, Fronius, …)
-> - **feat:** Smart entity filtering in editor dropdowns (W/kW, %, V, A)
-> - **refactor:** Fully restructured editor UI — sensors grouped by topic,
->   visual editor button at the top, friendly names in dropdowns
->
-> Upstream maintainer: [@stexecute](https://github.com/stexecute).
-> Until PR #22 is merged this fork can be installed as a HACS Custom Repository.
-
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=stexecute&repository=tesla-style-energy-flow&category=dashboard)
 
 ![Tesla Style Energy Flow single EV day](docs/screenshots/08-single-ev-day-clear.png)
@@ -162,6 +141,11 @@ If you use different car artwork, set `background_map.day_clear_ev2_only` and
 when EV 2 is the sole present or charging vehicle. Weather-specific keys such
 as `day_rain_ev2_only` can be added in YAML; otherwise the clear variant is
 used. Without these overrides, existing scene selection is unchanged.
+
+By default a lone EV 2 takes the EV 1 spot of the single-car scene. Set
+`ev2_keep_position: true` to keep it at its own spot from the dual scene
+instead: labels and flow lines then use the dual-scene layout, and the
+background is your `ev2_only` image or, without one, the dual scene.
 
 `background_dim` scales the card's dark overlays. The default `1` preserves
 the normal scene tone; `0` removes the overlays for already-dark custom images.

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Merged upstream v0.3.32 (stexecute/tesla-style-energy-flow) into the fork, keeping every fork feature:
+  - The EV line stays yellow when the car charges from solar alone; green now requires the battery to contribute. Solar with a small grid contribution and no battery stays yellow instead of turning green (#45)
+  - Added `ev2_keep_position`: when EV 2 is the only active vehicle, it keeps its position in the dual scene with its label and line, using the `ev2_only` image or the dual scene as background (#47). The grid outage indicator follows the same layout
+
 ## 0.3.41 - 2026-10-05
 
 - Merged upstream v0.3.31 (stexecute/tesla-style-energy-flow) into the fork, keeping every fork feature (grid outage indicator, theme card radius, per-scene editor fixes, dominant-charger battery leg):
